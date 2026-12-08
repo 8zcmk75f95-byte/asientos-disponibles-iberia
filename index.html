@@ -92,6 +92,27 @@ main{display:grid;gap:36px;padding-block:28px 56px}
 .cta{background:var(--red);color:var(--white);border-radius:18px;padding:22px;text-align:center;display:grid;gap:4px}
 .cta strong{font-family:var(--display);font-size:clamp(28px,5vw,40px);text-transform:uppercase;line-height:1}
 footer{border-top:1px solid var(--line);padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--muted)}
+
+/* FAQ cabinas */
+.faq{display:grid;gap:14px}
+.faq h2{font-size:34px;text-transform:uppercase;line-height:1}
+.faq .intro{margin:0;color:var(--muted)}
+.cmp-wrap{overflow-x:auto;background:var(--white);border-radius:18px;box-shadow:inset 0 0 0 2px var(--line)}
+.cmp{width:100%;border-collapse:collapse;min-width:640px;font-size:15px}
+.cmp th,.cmp td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{font-family:var(--display);font-size:20px;text-transform:uppercase;letter-spacing:.03em}
+.cmp thead th.biz{color:var(--red)}
+.cmp tbody th{font-weight:700;color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase;width:22%}
+.cmp td.biz{background:#FDF1F3}
+.qa{background:var(--white);border-radius:14px;box-shadow:inset 0 0 0 2px var(--line);padding:0 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
+.qa[open] summary::after{content:"–"}
+.qa p,.qa ul{margin:0 0 16px;color:var(--ink)}
+.qa ul{padding-left:20px}
+.faq .note{font-size:14px;color:var(--muted);margin:0}
 @media (prefers-reduced-motion:no-preference){.dest,.dir button,.grid button.d{transition:background .15s,color .15s}}
 </style>
 </head>
@@ -124,6 +145,48 @@ footer{border-top:1px solid var(--line);padding-block:22px calc(22px + env(safe-
   <section style="display:grid;gap:12px">
     <span class="label">Imágenes para compartir</span>
     <div class="promos" id="promos"></div>
+  </section>
+
+  <section class="faq" id="preguntas" aria-labelledby="faq-t">
+    <span class="label">Preguntas frecuentes</span>
+    <h2 id="faq-t">Turista, Turista Premium o Business: ¿qué cambia?</h2>
+    <p class="intro">Comparativa de las tres cabinas de Iberia en vuelos de largo radio (Airbus A330 y A350), como los de Madrid a América.</p>
+
+    <div class="cmp-wrap"><table class="cmp">
+      <thead><tr><th scope="col"></th><th scope="col">Turista</th><th scope="col">Turista Premium</th><th scope="col" class="biz">Business</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Asiento</th><td>Asiento estándar</td><td>Más ancho, con reposapiés</td><td class="biz">Cabina privada que se convierte en cama totalmente plana</td></tr>
+        <tr><th scope="row">Espacio entre filas</th><td>77–81 cm</td><td>93 cm</td><td class="biz">Cama de hasta 2 m de largo</td></tr>
+        <tr><th scope="row">Ancho del asiento</th><td>44–47,5 cm</td><td>44–47 cm</td><td class="biz">Asiento-cama individual</td></tr>
+        <tr><th scope="row">Reclinación</th><td>13–15 cm</td><td>18 cm</td><td class="biz">Totalmente plano (180°)</td></tr>
+        <tr><th scope="row">Acceso al pasillo</th><td>Según el asiento</td><td>Según el asiento</td><td class="biz">Directo desde todos los asientos</td></tr>
+        <tr><th scope="row">Pantalla</th><td>9–12"</td><td>12–13"</td><td class="biz">15,4–18,5"</td></tr>
+        <tr><th scope="row">Equipaje de mano</th><td>1 maleta de 10 kg (56×40×25 cm) + 1 bolso o mochila (30×40×15 cm)</td><td>1 maleta de 10 kg (56×40×25 cm) + 1 bolso o mochila (30×40×15 cm)</td><td class="biz">2 maletas de hasta 14 kg cada una + 1 bolso o mochila</td></tr>
+        <tr><th scope="row">Maleta facturada</th><td>Según tarifa: 0 o 1 de 23 kg</td><td>Según tarifa: 1 o 2 de 23 kg</td><td class="biz">Según tarifa: 1 o 2 maletas</td></tr>
+        <tr><th scope="row">Embarque</th><td>Normal (prioritario en algunas tarifas)</td><td>Prioritario (grupo 2)</td><td class="biz">Prioritario (grupo 1)</td></tr>
+        <tr><th scope="row">Sala VIP y Fast Track</th><td>No</td><td>No</td><td class="biz">Sí, ambas</td></tr>
+        <tr><th scope="row">Maletas a la llegada</th><td>Normal</td><td>Normal</td><td class="biz">Salen las primeras</td></tr>
+        <tr><th scope="row">Para dormir</th><td>Manta y almohada</td><td>Manta, almohada, kit de aseo y auriculares con cancelación de ruido</td><td class="biz">Colchón, edredón, almohada, kit de aseo y auriculares con cancelación de ruido</td></tr>
+      </tbody>
+    </table></div>
+
+    <details class="qa"><summary>¿Cuál me conviene?</summary>
+      <ul>
+        <li><b>Turista:</b> la opción con menos Avios. Suficiente si duermes bien sentado o el vuelo es de día.</li>
+        <li><b>Turista Premium:</b> el punto medio. Unos 12–15 cm más de espacio para las piernas, reposapiés y más reclinación. Se nota mucho en un vuelo de 9–11 horas.</li>
+        <li><b>Business:</b> la única en la que te puedes tumbar del todo. Ideal para vuelos nocturnos, porque llegas descansado. Incluye además sala VIP, Fast Track y más equipaje de mano.</li>
+      </ul>
+    </details>
+    <details class="qa"><summary>¿Cuántas maletas puedo facturar si pago con Avios + euros?</summary>
+      <p>Depende de la tarifa que te aparezca al reservar. Antes de pagar, en el resumen de la reserva, Iberia indica el equipaje incluido: <b>"0PC"</b> significa que no incluye maleta facturada y <b>"1PC"</b> o <b>"2PC"</b> que incluye 1 o 2 maletas. Cada maleta puede pesar hasta 23 kg y medir 158 cm en total (alto + ancho + largo). Si necesitas más, la maleta extra sale más barata si la compras al reservar que en el aeropuerto.</p>
+    </details>
+    <details class="qa"><summary>¿Qué significan los días marcados en el calendario?</summary>
+      <p>Son los días en los que encontramos plazas en tarifa especial (pagando con Avios + euros) en esa cabina, en vuelos directos de Iberia. Toca un día para ver la hora de salida. Si una cabina pone "Sin plazas", ese día no había asientos de esa clase en tarifa especial.</p>
+    </details>
+    <details class="qa"><summary>¿Las plazas están garantizadas?</summary>
+      <p>No. La disponibilidad cambia a diario y las plazas en tarifa especial son limitadas. La fecha de consulta aparece arriba y en cada imagen. Si ves un día que te encaja, compruébalo y resérvalo cuanto antes.</p>
+    </details>
+    <p class="note">Datos de las cabinas de largo radio según la información pública de Iberia (A330-200, A330-300, A350-900 y A350 Next Generation). Pueden variar según el avión y la tarifa. Consulta siempre las condiciones de tu billete.</p>
   </section>
 </main>
 
